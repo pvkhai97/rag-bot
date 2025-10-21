@@ -1,0 +1,1689 @@
+
+I. Yêu cầu mở port
+
+Yêu cầu mở các port sau:
+
+Mở từ máy cài jdatafeed đến ip máy activemq giá port 61616
+
+Mở từ máy cài jdatafeed đến các máy dmz port 5432
+
+Mở từ các máy dmz đến máy cài jdatafeed port 5672
+
+
+
+II. Hướng dẫn cài đặt jdatafeed
+
+Bước 1: Copy file jdatafeed-setup.zip bàn giao vào máy cài jdatafeed. Copy tới folder /home/jdatafeed/ (Nếu chưa có folder jdatafeed thì tạo thêm)
+
+Bước 2: SSH vào máy cài jdatafeed chạy các lệnh sau
+
+cd /home/jdatafeed
+
+unzip jdatafeed-setup.zip
+
+sudo java -version 			// (nhập pass nếu yêu cầu)
+
+bash install.bash
+
+Bước 3: Cấu hình jdatafeed. Vẫn trên màn hình terminer của máy cài jdatafeed, chạy tiếp các lệnh sau
+
+sudo vi /app/jdatafeed/jdatafeed/etc/tvchart.data.cfg
+
+Tìm và sửa các giá trị sau
+
+DB.url=jdbc:postgresql://<IP_ postgres>:5432/jdatafeed		// ip máy cài postgres
+
+ActiveMQTopicName=datafeed			// tên topic giá trên activemq
+
+ActiveMQBroker=tcp://<IP_ activemq>:61616	// ip máy cài activemq giá
+
+rabbitmq.host=localhost			// để mặc định là localhost
+
+III.Vận hành jdatafeed
+
+Bước 1: SSH vào máy cài jdatafeed chạy các lệnh sau
+
+cd /app/jdatafeed/jdatafeed/bin
+
+sudo ./stop
+
+sudo ./start
+
+Bước 2: Kiểm tra jdatafeed đã chạy thành công hay chưa. SSH vào máy cài jdatafeed chạy lệnh sau:
+
+sudo ./client bundle:status fss.intraday
+
+Nếu kết quả hiển thị “Active” như hình dưới là thành công, nếu không thực hiện stop start lại ở bước 1
+
+
+
+Bước 3: Kiểm tra jdatafeed đã tạo queue chưa. Trên trình duyệt của máy IT mở địa chỉ sau
+
+Link: <ip_jdatafeed>:15672	//ip máy cài jdatafeed. User/pass: bus/bus1234
+
+Chọn tab Exchange. Xem 2 Exchange MarketData và MarketData_Sk đã có message rate in chưa
+
+
+
+IV. Cập nhật bản update mới của jdatafeed
+
+Hệ thống jdatafeed khi update sẽ bàn giao thêm các file jar và file hướng dẫn config (nếu có thay đổi)
+
+Hướng dẫn cài đặt jdatafeed
+
+Bước 1: Trên máy cài jdatafeed. Xóa các file cũ trong folder /home/sysadm/jar trước nếu có hoặc tạo thêm folder jar mới nếu chưa có
+
+Bước 2: Copy các file jar bàn giao vào máy cài jdatafeed. Copy tới folder /home/sysadm/jar 
+
+Bước 3: SSH vào máy cài jdatafeed chạy các lệnh sau
+
+cd /app/jdatafeed/jdatafeed/bin
+
+sudo ./stop
+
+sudo mv /home/sysadm/jar/*.jar /app/jdatafeed/jdatafeed/deploy/
+
+sudo ./stop
+
+Bước 4: Kiểm tra lại jdatafeed đã start lên thành công hay chưa theo mục “Vận hành jdatafeed
+
+”
+
+
+
+
+TÀI LIỆU HƯỚNG DẪN QUẢN TRỊ, VẬN HÀNH 	MOBILE APP
+
+
+
+Thông tin chung
+
+Người soạn thảo:
+
+Phan Văn Khải
+
+Ngày:
+
+26/06/2025
+
+Tên đơn vị
+
+Phòng CNTT
+
+Tên tài liệu:
+
+Tài liệu hướng dẫn quản trị, vận hành app mobie
+
+Tình trạng:
+
+Bản thảo
+
+Phiên bản số:
+
+
+
+
+
+
+
+Ngày hiệu lực áp dụng:
+
+
+
+Nơi lưu trữ:
+
+
+
+Danh sách phân phối tài liệu
+
+Tên
+
+Bộ phận
+
+Phòng Bộ phận
+
+Số tài liệu
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Thông tin cập nhật tài liệu
+
+Phiên bản
+
+Ngày
+
+Mô tả
+
+Người thực hiện
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+	
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+MỤC LỤC
+
+I. Mục đích sử dụng của phần mềm	3
+
+II. Hướng dẫn cài đặt	3
+
+1. Yêu cầu phần mềm	3
+
+2. Yêu cầu phần cứng	3
+
+3. Mô hình triển khai	4
+
+3.1 Các thành phần:	4
+
+4. Hướng dẫn cài đặt	7
+
+4.1 Cài đặt cụm mid	7
+
+4.2 Cài đặt cụm DMZ	7
+
+III. Tham số hệ thống	8
+
+IV. Trình tự thực hiện vận hành phần mềm	9
+
+V. Quy định đảm bảo hoạt động liên tục của phần mềm	9
+
+1. Nhiệm vụ và thẩm quyền trong việc quản trị, vận hành	9
+
+2. Chỉnh sửa dữ liệu	9
+
+3. Cập nhật phiên bản, vá lỗi của phần mềm	9
+
+4. Tần xuất định kỳ thực hiện kiểm tra, theo dõi trong quá trình vận hành	9
+
+5. Thời hạn lưu trữ nhật ký phần mềm	9
+
+6. Lưu trữ, dọn dẹp và phục hồi dữ liệu	9
+
+VI. Tình huống xử lý sự cố và phương án xử lý	9
+
+VII. Các biểu mẫu	9
+
+1. Biểu mẫu khai báo tham số hệ thống	9
+
+2. Biểu mẫu đăng ký mới / thay đổi người dùng hệ thống	9
+
+3. Biểu mẫu chỉnh sửa dữ liệu	9
+
+
+
+I. Mục đích sử dụng của phần mềm
+
+- Mục đích sử dụng phần mềm: phần mềm webtrading là phần mềm dùng cho khách hàng của BSC thao tác và giao dịch hệ thống chứng khoán Cơ sở và Phái sinh.
+
+II. Hướng dẫn cài đặt
+
+1. Yêu cầu phần mềm
+
+Ứng dụng
+
+Yêu cầu
+
+App mobile được triển khai chung trong cụm docker swarm: cùng với hệ thống open api của appmobile
+
+Redhat 7
+
+
+
+2. Yêu cầu phần cứng
+
+Yêu cầu chung cho cả hệ thống open api:
+
+
+
+Cấu hình tối thiểu
+
+Cấu hình chỉ định
+
+CPU
+
+16 (Intel® Xeon® Eight-Core CPU 2.4GHz)
+
+RAM
+
+32GB
+
+32GB
+
+Hard disk
+
+100GB
+
+100GB
+
+
+
+3. Mô hình triển khai 
+
+
+
+
+
+3.1 Các thành phần:
+
+3.1.1 Các ứng dụng vùng DMZ
+
+Các service api cung cấp ra internet:
+
+sso: các yêu cầu được gửi đến các servive trong vùng này phải được gửi đến service này để xác thực trước khi được thực hiện tiếp (ngoại trừ Datafeed và Socket service). Ứng dụng dịch vụ này tương thích và được sử dụng chung với SSO hiện tại của BSC (theo DKTC5, mục 1. Mô hình kết nối của hệ thống ứng dụng)
+
+trading: tiếp nhận các yêu cầu liên quan đến giao dịch lệnh: Mua/bán, Sức mua, Khối lượng có thể bán, Tra cứu lệnh trong ngày…
+
+transaction: tiếp nhận các yêu cầu liên quan giao dịch tiền, chứng khoán: Chuyển tiền, Ứng trước tiền bán, Đăng ký quyền mua…
+
+inquery: tiếp nhận các yêu cầu liên quan đến truy vấn dữ liệu giao dịch trong ngày. Service này sẽ kết nối đến database chính để lấy dữ liệu mới nhất
+
+reporting: tiếp nhận các yêu cầu liên quan đến tra cứu dữ liệu báo cáo, truy vấn dữ liệu không liên quan đến giao dịch. Service này có thể trỏ vào database standby để truy vấn các dữ liệu báo cáo, lịch sử
+
+persistent: lưu các thông tin cài đặt riêng của từng tài khoản đăng nhập: Ngôn ngữ, Tài khoản mặc định, Giao diện riêng…
+
+socket: cung cấp thông tin biến động tài khoản, thông tin liên quan đến khuyến nghị từ công ty chứng khoán
+
+notification: nhận đăng ký thông báo chủ động từ hệ thống: khi tài khoản có số dư tiền, chứng khoán thay đổi hay cập nhật các trạng thái của lệnh… hệ thống chủ động gửi tín hiệu cho ứng dụng đăng ký
+
+fileserver: service phục vụ trả các resource static của hệ thống như đồ thị tradingview, đồ thị index trong ngày
+
+
+
+Các service khác không phục vụ request từ ngoài vào:
+
+haproxy: Xử lý routing request vào các backend tương ứng
+
+bps_haproxy: Xử lý routing và balance các request từ vùng DMZ vào vùng MID
+
+Redis:
+
+Cụm service redis có vai trò lưu trữ phiên đăng nhập và các dữ liệu cache của hệ thống. Có cài đặt và triển khai theo mô hình active-standby
+
+Server redis có vai trò pubsub để gửi các event socket
+
+PostgresQL: Database lưu trữ dữ liệu giá, dữ liệu thông báo (các dữ liệu có tính chất phải lưu nhiều ngày) … của riêng hệ thống
+
+RabbitMQ: Cụm server rabbitmq, đóng vai trò queue service nội bộ của hệ thống
+
+pa_agent: Service phục vụ vận hành hệ thống từ giao diện quản trị
+
+WebAdmin: Cung cấp UI cho quản trị viên sử dụng các tính năng như phân quyền, soạn tin khuyến nghị
+
+Xử lý và cấu trúc lại thông tin thị trường:
+
+datafeed (Subcribe mode): Nhận thông tin thị trường, gửi cho Socket Service vùng DMZ qua service redis cache-redis-socket
+
+datafeedquery: cung cấp thông tin thị trường tại thời điểm tra cứu, do cung cấp cho cả phần bảng giá có phục vụ khách vãng lai không yêu cầu phải đăng nhập nên các yêu cầu đến service này không cần phải xác thực với SSO
+
+socket market: cung cấp thông tin thị trường realtime
+
+jdatafeed: nhận giá từ nguồn Mserver (theo DKTC5, mục 1.Mô hình kết nối của hệ thống ứng dụng), xử lý, tổng hợp dữ liệu phục vụ
+
+Lưu trữ thông tin cần thiết vào cơ sở dữ liệu PostgresQL (dữ liệu đồ thị phân tích…)
+
+Cung cấp dữ liệu thị trường cho các ứng dụng datafeed
+
+3.1.2 Các ứng dụng vùng MID
+
+Kết nối đến database core:
+
+bridge service: nhận các thông báo, tín hiệu từ hệ thống core chứng khoán cơ sở và phái sinh, chuyển sang vùng DMZ để gửi đến client
+
+external: Service kết nối với các dịch vụ bên thứ 3: BankGW, Entrust Token Service (theo DKTC5, mục 1. Mô hình kết nối của hệ thống ứng dụng)
+
+bpsreport: Service kết nối với máy chủ dữ liệu phục vụ báo cáo core chứng khoán cơ sở “DB Core Flex” (theo DKTC5, mục 1. Mô hình kết nối của hệ thống ứng dụng)
+
+bpsbase: Service kết nối với máy chủ dữ liệu phục vụ lệnh, giao dịch… core chứng khoán cơ sở “DB Core Flex” (theo DKTC5, mục 1. Mô hình kết nối của hệ thống ứng dụng)
+
+bpsfdsreport: Service kết nối với máy chủ dữ liệu phục vụ báo cáo core phái sinh
+
+bpsfds: Service kết nối với máy chủ dữ liệu phục vụ lệnh, giao dịch… core phái sinh
+
+haproxy: Xử lý routing request vào các backend tương ứng
+
+pa_agent: Service phục vụ vận hành hệ thống từ giao diện quản trị
+
+
+
+
+
+4. Hướng dẫn cài đặt
+
+4.1 Cài đặt cụm mid
+
+Clone source git cài đặt về thư mục /app/frontend:
+
+git clone -b <ten_branch> http://bscreadonly:xxx@10.21.191.138:81/bscdevops/openapiv2.git /app/frontend
+
+Chạy lệnh sau trên máy chọn làm LEADER cụm MID. Lưu ý chỉ chạy lần đầu trong trường hợp máy mới dựng.
+
+bash mid-prepare-machine.sh
+
+Restart lại session ssh hiện tại
+
+Dựng mới lại toàn bộ cụm MID. Bao gồm cả việc: Kéo config deploy về tất cả các máy cụm MID, tạo mới lại swarm MID, login vào docker-hub, start các service cụm MID, start server ftpserver (trên máy Leader), cài đặt service agent portainer, cài đặt portainer admin, cài đặt bussystem.
+
+Chạy lệnh sau trên máy chọn làm LEADER cụm MID.
+
+bash mid-all-deploy.sh true
+
+Kiểm tra các service sau khi chạy xong, trên máy leader MID chạy lệnh:
+
+	docker service ls 
+
+4.2 Cài đặt cụm DMZ
+
+Clone source git cài đặt về thư mục /app/frontend:
+
+git clone -b <ten_branch> http://bscreadonly:xxx@10.21.191.138:81/bscdevops/openapiv2.git /app/frontend
+
+
+
+Phân quyền file config
+
+chmod -R 777 /app/frontend/openapi/config/redis
+
+Chạy lệnh sau trên máy chọn làm LEADER cụm DMZ. Lưu ý chỉ chạy lần đầu trong trường hợp máy mới dựng.
+
+bash dmz-prepare-machine.sh
+
+Restart lại session ssh hiện tại
+
+Dựng mới lại toàn bộ cụm DMZ. Bao gồm cả việc: Kéo config deploy về tất cả các máy cụm DMZ, tạo mới lại swarm DMZ, add label cho các node DMZ, login vào docker-hub, start các service tools, khởi tạo database postgres, start các service DMZ, start service web, cài đặt service agent portainer
+
+Chạy lệnh sau trên máy chọn làm LEADER cụm DMZ.
+
+bash dmz-all-deploy.sh true
+
+Kiểm tra các service sau khi chạy xong, trên máy leader DMZ chạy lệnh:
+
+docker service ls 
+
+III. Tham số hệ thống
+
+Chỉ trình bày tham số của webtrading, các tham số thuộc open api tham khảo tài liệu open api:
+
+Các file tham số của webtrading trong thư mục:
+
+\openapiv2\openapi\config\ssoenv-config.js: khai báo các biến api dữ liệu giá, tin tức thị trường,api trading thì config ở firebase hoặc ở openapi …
+
+
+
+Lưu ý chỗ tham số config ở app mobile, bình thường nếu config ở firebase thì app mobile sẽ gọi đến config ở firebase trước, nếu null hoặc rỗng thì sẽ gọi ở config openapi như hình sau :
+
+
+
+IV. Trình tự thực hiện vận hành phần mềm
+
+V. Quy định đảm bảo hoạt động liên tục của phần mềm
+
+1. Nhiệm vụ và thẩm quyền trong việc quản trị, vận hành
+
+2. Chỉnh sửa dữ liệu
+
+3. Cập nhật phiên bản, vá lỗi của phần mềm
+
+4. Tần xuất định kỳ thực hiện kiểm tra, theo dõi trong quá trình vận hành
+
+5. Thời hạn lưu trữ nhật ký phần mềm
+
+6. Lưu trữ, dọn dẹp và phục hồi dữ liệu
+
+VI. Tình huống xử lý sự cố và phương án xử lý
+
+Restart lại service webtrading.
+
+Trên máy leader DMZ, cd  vào thư mục /app/frontend chạy câu lệnh:
+
+bash dmz-web-deploy.sh
+
+Kiểm tra trạng thái các service: docker service ls
+
+Kiểm tra log các servcice: docker service logs –f  “tên service”
+
+Kiểm tra các container đang chạy: docker ps
+
+Kiểm tra log container: docker logs –f “container ID”
+
+VII. Các biểu mẫu
+
+1. Biểu mẫu khai báo tham số hệ thống
+
+Không có.
+
+2. Biểu mẫu đăng ký mới / thay đổi người dùng hệ thống
+
+Không có.
+
+3. Biểu mẫu chỉnh sửa dữ liệu
+
+Không có.
+
+
+
+
+
+
+
+
+
+
+Financial Software Solution Jsc.
+
+Mã dự án
+
+
+
+Phiên bản
+
+1.0
+
+Ngày hiệu lực
+
+28/04/2022
+
+BẢNG GHI NHẬN THAY ĐỔI TÀI LIỆU
+
+Tài liệu vận hành và giám sát 
+
+hệ thống FrontEnd BSC Smart Invest
+
+Ngày thay đổi
+
+Mục thay đổi
+
+Lý do
+
+Mô tả thay đổi
+
+Phiên bản
+
+28/04/2022
+
+
+
+
+
+Phát hành lần đầu
+
+1.0
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+MỤC LỤC
+
+28/04/2022	1
+
+1.	GIỚI THIỆU CHUNG	5
+
+1.1	Mục đích tài liệu	5
+
+1.2	Khái niệm và thuật ngữ	5
+
+1.3	Tài liệu tham khảo	5
+
+2.	MÔ HÌNH GIÁM SÁT VÀ VẬN HÀNH	6
+
+2.1	Bảng map thông tin các service	6
+
+2.2	Các tool hconfi	8
+
+2.3	Giám sát hệ thống	10
+
+2.3.1	HAProxy: Giám sát các port dịch vụ	10
+
+2.3.2	Portainer: Giám sát và vận hành các docker container	10
+
+2.3.3	Monitor service JDatafeed	11
+
+2.3.4	Giám sát tần suất và thời gian đáp ứng các service của các API với ELK	13
+
+2.3.5	Giám sát DB Postgres	15
+
+2.3.6	Kiểm tra RabbitMQ	17
+
+2.3.7	Giám sát statistic các service bằng lệnh docker stats	18
+
+2.4	Cập nhật image bàn giao lên môi trường production	19
+
+2.4.1	Hướng dẫn cập nhật	19
+
+2.4.2	Hướng dẫn kiểm tra	19
+
+2.5	Cập nhật cấu hình config	20
+
+2.6	Cập nhật các service docker	20
+
+2.7	Cập nhật và vận hành các service khác	22
+
+2.7.1	Cập nhật và vận hành jdatafeed	22
+
+2.7.2	Cập nhật và vận hành bus-system	23
+
+2.8	Quy trình start hệ thống khi restart server	23
+
+2.8.1	Start server mid	23
+
+2.8.2	Start server dmz	24
+
+2.8.3	Start service Bus-System	26
+
+2.8.4	Start service JDatafeed	26
+
+2.9	Cách check các ứng dụng đã được update	26
+
+2.10	Các tham số cấu hình cần lưu ý	27
+
+XÁC NHẬN	30
+
+
+
+
+
+GIỚI THIỆU CHUNG
+
+Mục đích tài liệu
+
+Tài liệu này mô tả:
+
+Các công cụ giám sát và vận hành hệ thống
+
+Hướng dẫn sử dụng công cụ trên máy client
+
+Hướng dẫn cập nhật hệ thống
+
+Khái niệm và thuật ngữ
+
+NỘI DUNG
+
+DIỄN GIẢI
+
+BSC
+
+Công ty Cổ phần Chứng khoán Ngân hàng Đầu tư và Phát triển Việt Nam
+
+NFE
+
+Hệ thống phần mềm FrontEnd
+
+FSS
+
+Công ty Giải pháp phần mềm Tài chính
+
+API
+
+Application Program Interface
+
+IP_DMZ
+
+IP máy DMZ bất kỳ
+
+IP_MID
+
+IP máy MID bất kỳ
+
+IP_PORTAINER
+
+IP máy chủ cài Portainer
+
+IP_ELKService
+
+IP máy chủ cài ELK service
+
+IP_RabbitMQ
+
+IP máy chủ cài RabbitMQ
+
+Tài liệu tham khảo
+
+Tên tài liệu
+
+Ngày phát hành
+
+Nguồn
+
+Ghi chú
+
+#NA
+
+#NA
+
+#NA
+
+#NA
+
+MÔ HÌNH GIÁM SÁT VÀ VẬN HÀNH
+
+Bảng map thông tin các service
+
+Bảng này giúp IT map được các thông tin liên quan đến 1 service.
+
+Tên service: Tên gọi của service
+
+Tên Repository: đường dẫn image cài của service
+
+Tên portainer: Tên service hiển thị trên portainer
+
+Tên thư mục log: đường dẫn log của service trên từng thiết bị
+
+Tên thư mục config: đường dẫn file config của service
+
+Tên service
+
+Tên Reposistory
+
+Tên portainerservice
+
+Tên thư mục log
+
+Tên thư mục config
+
+SSO 
+
+docker-hub.bsc.com.vn/bscopenapi/sso
+
+fedmz_sso
+
+/app/logs/sso
+
+/app/config/sso
+
+Trading 
+
+docker-hub.bsc.com.vn/bscopenapi/api.trading
+
+fedmz_trading
+
+/app/logs/trading
+
+/app/config/trading
+
+Inquiry 
+
+docker-hub.bsc.com.vn/bscopenapi/api.report
+
+fedmz_inquery
+
+/app/logs/inquiry
+
+/app/config/inquiry
+
+Report 
+
+docker-hub.bsc.com.vn/bscopenapi/api.report
+
+fedmz_report
+
+/app/logs/report
+
+/app/config/report
+
+Transaction 
+
+docker-hub.bsc.com.vn/bscopenapi/api.transaction
+
+fedmz_transaction
+
+/app/logs/transaction
+
+/app/config/transaction
+
+Notification 
+
+docker-hub.bsc.com.vn/bscopenapi/api.notification
+
+fedmz_notification
+
+/app/logs/notification
+
+/app/config/notification
+
+Datafeed 
+
+docker-hub.bsc.com.vn/bscopenapi/api.datafeed
+
+fedmz_datafeed
+
+/app/logs/datafeed
+
+/app/config/datafeed
+
+Socket Market
+
+docker-hub.bsc.com.vn/bscopenapi/api.socket
+
+fedmz_socket
+
+/app/logs/socketmarket
+
+/app/config /socketmarket
+
+Socket 
+
+docker-hub.bsc.com.vn/bscopenapi/api.socket
+
+fedmz_socket
+
+/app/logs/socket
+
+/app/config /socket
+
+	
+
+Transactionfds
+
+docker-hub.bsc.com.vn/bscopenapi/api.fds.transaction
+
+fedmz_ transactionfds
+
+/app/logs/fdstransaction
+
+/app/config /fdstransaction
+
+Inqueryfds
+
+docker-hub.bsc.com.vn/bscopenapi/api.fds.report
+
+fedmz_ inqueryfds
+
+/app/logs/inqueryfds
+
+/app/config /inqueryfds
+
+Webadmin
+
+docker-hub.bsc.com.vn/bscopenapi/webadmin
+
+fedmz_webadmin
+
+/app/config/webadmin
+
+/app/logs/webadmin
+
+Bpsbase
+
+docker-hub.bsc.com.vn/bscopenapi/api.bps
+
+femid_bpsbase
+
+/app/logs/bps/base
+
+/app/config /bps/base
+
+Bpsreport
+
+docker-hub.bsc.com.vn/bscopenapi/api.bps
+
+femid_bpsreport
+
+/app/logs/bps/report
+
+/app/config /bps/report
+
+Bpsfds
+
+docker-hub.bsc.com.vn/bscopenapi/api.bps
+
+femid_bpsfds
+
+/app/logs/bps/fds
+
+/app/config /bps/fds
+
+External 
+
+docker-hub.bsc.com.vn/bscopenapi/api.external
+
+femid_external
+
+/app/logs/external
+
+/app/config/external
+
+Haproxy (mid)
+
+docker-hub.bsc.com.vn/tools/haproxy
+
+femid_haproxy
+
+/app/logs/mid-haproxy
+
+/app/config/haproxy
+
+Haproxy (dmz)
+
+docker-hub.bsc.com.vn/tools/haproxy
+
+fedmz_haproxy
+
+/app/logs/dmz-haproxy
+
+/app/config/haproxy
+
+Rabbitmq
+
+docker-hub.bsc.com.vn/tools/rabbitmq
+
+fedmz_rabbitmq
+
+ 
+
+ 
+
+Redis
+
+docker-hub.bsc.com.vn/tools/redis
+
+fedmz_cache-redis
+
+  
+
+ 
+
+Postgres
+
+docker-hub.bsc.com.vn/tools/postgres
+
+fedmz _postgresql
+
+ 
+
+  
+
+Các tool hconfi
+
+Redis Desktop Manager.
+
+Dùng để kết nối vào redis server, xem dữ liệu đang có trong DB.
+
+ 
+
+
+
+Sau khi connect được vào redis thì có thể thao tác để xem các key tương ứng
+
+`
+
+Giám sát hệ thống
+
+HAProxy: Giám sát các port dịch vụ
+
+Trang statistic các service trên dmz: http://IP_DMZ:9001
+
+Trang statistic các service trênmid: http://IP_DMZ:9003
+
+Kiểm tra nhanh các service có đang hoạt động bình thường không.
+
+Dịch vụ đang hoạt động nếu trên ứng dụng chuyển màu xanh:
+
+
+
+
+
+Dịch vụ chưa hoạt động nếu bị chuyển màu đỏ:
+
+
+
+
+
+Portainer: Giám sát và vận hành các docker container
+
+http:// IP_PORTAINER:9000/#/auth
+
+Chọn máy chủ:
+
+Chọn menu Home bên menu bên phải
+
+
+
+Chọn cụm máy chủ cần giám sát
+
+
+
+Chọn Container để ra các service cần giám sát
+
+
+
+Các chức năng giám sát, trạng thái của các service
+
+
+
+Name: Tên serviceStack: Tên nhóm service
+
+Image: Tên image
+
+Scheduling Mode: Mô tả mode deploy của service (global hoặc replicated). Số container đang chạy trên tổng số container khai báo
+
+Last Update: Thời gian update service cuối cùng
+
+Giám sát trạng thái các container service
+
+
+
+Chọn container cần thực vận hành
+
+
+
+Start: Bật container service
+
+Stop: Dừng container service
+
+Kill: Xóa process của container service
+
+Restart: Khởi động lại container service
+
+Pause/Resume: Dừng/Hồi phục hoạt động container service
+
+Remove: Xóa container service
+
+Monitor service JDatafeed
+
+Monitor JDatafeed với Hawtio
+
+Truy cập url: ip-server-jdf:13100/hawtio
+
+Đăng nhập với user/password: karaf/karaf
+
+Theo dõi số lượng message (complete, failed, inflight): Chọn Camel ở sidebar
+
+
+
+Theo dõi log trên Hawtio: Click chọn Logs ở sidebar. Log trên Hawtio chỉ bao gồm log trạng thái của các bundle và log lỗi trong quá trình hoạt động. Log chi tiết xử lý các message từ Adapter sẽ không xuất hiện ở đây
+
+
+
+Xem CPU và Ram sử dụng: Chọn Runtime trên sidebar -> Chọn tab Metrics
+
+
+
+Xem log xử lý các message từ Adapter
+
+Log mới nhất: /app/jdatafeed/jdatafeed/data/log/runningLog.today.log
+
+Khi file runningLog.today.log chạm 400mb file log sẽ được rolling vào folder của ngày tương ứng
+
+Các folder log của từng ngày sẽ bị xóa sau 2 ngày (tùy theo config). Để thay đổi thời gian giữ folder log: thay đổi giá trị log4j2.appender.mainlogging.strategy.action.condition.age trong file /app/jdatafeed/jdatafeed/etc/org.ops4j.pax.logging.cfg
+
+Level log mặc định là INFO, để chuyển sang DEBUG hoặc ngược lại: thay đổi giá trị log4j2.logger.mainlogging.level (line 153) trong file /app/jdatafeed/jdatafeed/etc/org.ops4j.pax.logging.cfg
+
+Giám sát tần suất và thời gian đáp ứng các service của các API với ELK
+
+Link web monitor: http://IP_ELKService:5601/app/apm 
+
+ Chọn 1 service cần monitor trong danh sách service như hình dưới
+
+
+
+Xem thông tin chi tiết của các api service như hình dưới
+
+
+
+Giám sát DB Postgres
+
+2.3.5.1. Monitor CPU Postgres: 
+
+Hiện tại postgresql đang chạy trên máy DMZ2. Sử dụng lệnh sau trên terminal của máy DMZ2 để monitor cpu postgres
+
+# docker stats | grep postgres
+
+Việc monitor Postgresql có đang running hay không có thể sử dụng Portainer
+
+2.3.5.2. Monitor Session và Transaction của postgres bằng DBeaver 7.3.2
+
+
+
+
+
+
+
+
+
+Việc warning sẽ theo dõi qua CPU, RAM của máy vật lý
+
+Kiểm tra RabbitMQ
+
+Khi một trong các node bị restart hoặc mới bật lên sau khi shutdown thì cần kiểm tra lại trạng thái cluster của RabbitMQ
+
+Cách kiểm tra:
+
+      Bước 1. Truy cập vào trang quản trị Rabbitmq
+
+http:// IP_RabbitMQ:15672
+
+User/Pass: bus/bus1234
+
+      Bước 2. Kiểm tra trạng thái cluster của RabbitMQ
+
+Nếu các node của RabbitMQ đều thể hiện màu xanh hết như hình tức là cluster hoạt động bình thường. Chú ý, F5 vài lần để kiểm tra chắc chắn
+
+	
+
+Giám sát statistic các service bằng lệnh docker stats
+
+Tại các máy DMZ hoặc MID có thể sử dụng lệnh docker stats để theo dõi tình trạng CPU, Ram… của các service chạy trên máy ấy. Việc warning sẽ theo dõi qua CPU, RAM của máy vật lý
+
+# sudo docker stats
+
+
+
+Cập nhật image bàn giao lên môi trường production
+
+Hướng dẫn cập nhật
+
+Mỗi khi FSS bàn giao một gói cần cập nhật sẽ bàn giao kèm danh sách các image mới và mã SHA. Sau đó IT sẽ chạy các lệnh sau trên máy DMZ bất kỳ của môi trường UAT để đẩy image lên nhánh production của Docker Hub
+
+# cd /app/script
+
+# chmod +x push_to_prod.sh
+
+# ./push_to_prod.sh
+
+Hướng dẫn kiểm tra
+
+	Trên máy vừa chạy các câu lệnh đẩy image lên môi trường prod, chạy lệnh sau để kiểm tra mã SHA có khớp với mã SHA bàn giao không. Lưu ý tên image tham khảo bảng map thông tin các service
+
+sudo docker images --no-trunc --quiet <ten_image>
+
+
+
+Cập nhật cấu hình config
+
+Chọn đúng <branch name> theo môi trường cài đặt trên tất cả các máy dmz và mid, sau đó làm theo các bước sau:
+
+Bước 1: Trên tất cả các máy dmz và mid, chạy các lệnh sau để cập nhật cấu hình
+
+# cd /app  
+
+# sudo git fetch
+
+# sudo git checkout <branch name>
+
+# sudo git pull
+
+Bước 2: Cập nhật lại hệ thống. Lưu ý nếu chỉ cập nhật các file trong thư mục config thì chỉ cần restart service có config thay đổi tương ứng trên portainer
+
+Bước 3: Nếu cập nhật file swarm.dmz.yml thì cần deploy lại swarm dmz theo bước “Start server dmz”, nếu không thì bỏ qua bước này
+
+Bước 4: Nếu cập nhật file swarm.mid.yml thì cần deploy lại swarm mid theo bước “Start server mid”, nếu không thì bỏ qua bước này
+
+Bước 5: Nếu cập nhật file swarm.evn thì cần deploy lại cả swarm dmz và mid theo bước “Start server mid” và “Start server dmz”, nếu không thì bỏ qua bước này
+
+Cập nhật các service docker
+
+Dưới đây mô tả cách cập nhật từng service bằng trang quản trị Portainer
+
+Bước 1. Đứng từ máy DMZ / MID của môi trường cần cập nhật, thực hiện các câu lệnh sau để tải lại thay đổi config từ git
+
+# cd /app
+
+# sudo git pull
+
+Bước 2. Truy cập trang vận hành Portainer. Chọn Home
+
+
+
+Bước 3. Chọn cụm máy chủ cần giám sát
+
+
+
+Bước 4. Chọn service
+
+
+
+Bước 5. Chọn các service cần cập nhật
+
+
+
+Bước 6. Nhấn update
+
+
+
+Bước 7. Chọn pull image mới nhất và bấm update
+
+
+
+Cập nhật và vận hành các service khác
+
+Cập nhật và vận hành jdatafeed
+
+Cập nhật gói bàn giao mới nếu có
+
+Copy file tv-chart-1.0.jar vào folder deploy của JDatafeed (/app/jdatafeed/jdatafeed/deploy)
+
+JDatafeed sẽ tự động cập nhật
+
+Kiểm tra cập nhật thành công: xem log trên Hawtio hoặc log trong file log /app/jdatafeed/jdatafeed/data/log/karaf.log (log như dưới nghĩa là thành công)
+
+08:48:07.604 INFO [Blueprint Event Dispatcher: 1] Total 16 routes, of which 16 are started
+
+08:48:07.609 INFO [Blueprint Event Dispatcher: 1] Apache Camel 3.5.0 (camel-2) started in 0.270 seconds
+
+08:48:07.612 INFO [fileinstall-/app/jdatafeed/jdatafeed/deploy] Started bundle: file:/app/jdatafeed/jdatafeed/deploy/tv-chart-1.0.jar
+
+Ví dụ cập nhật không thành công
+
+08:48:07.604 WARN [Blueprint Event Dispatcher: 1] Error while starting bundle file:/app/jdatafeed/jdatafeed/deploy/tv-chart-1.0.jar
+
+Vận hành jdatafeed
+
+Start jdatafeed
+
+# cd /app/jdatafeed/jdatafeed/bin
+
+# sudo ./start
+
+Để kiểm tra trạng thái jdatafeed
+
+# cd /app/jdatafeed/jdatafeed/bin
+
+# sudo ./status
+
+Để dừng JDatafeed
+
+# cd /app/jdatafeed/jdatafeed/bin
+
+# sudo ./stop
+
+Cập nhật và vận hành bus-system
+
+Cập nhật gói bàn giao mới nếu có
+
+Copy các file jar bàn giao vào folder deploy /home/fo/apache-servicemix-6.1.2/deploy/
+
+Vận hành bus-system
+
+Start bus-system
+
+# FSSKARAF-service start
+
+Để kiểm tra trạng thái bus-system
+
+# FSSKARAF-service status
+
+
+
+Để dừng bus-system
+
+# FSSKARAF-service stop
+
+Quy trình start hệ thống khi restart server
+
+Start server mid
+
+Chạy các câu lệnh sau trên server mid
+
+# cd /app
+
+# /bin/bash run-swarm-mid.sh
+
+Kiểm tra các service running thành công
+
+Vào trang quản trị Portainer, mở cụm MID kiểm tra các service lên đủ số instance hay chưa
+
+
+
+Vào trang web statistic HAProxy kiểm tra xem các service đã chuyển trạng thái màu  xanh hết chưa
+
+
+
+Start server dmz
+
+Chạy các câu lệnh sau trên server dmz
+
+Lưu ý phải chắc chắn các service trên mid running thành công thì mới start server dmz
+
+Bước 1: Chạy các câu lệnh sau
+
+# cd /app
+
+# /bin/bash start-swarm-dmz.sh
+
+Bước 2: Thực hiện restart lại trên portainer các service sau
+
+fedmz_sso
+
+fedmz_persistent
+
+fedmz_socket
+
+fedmz_ trading
+
+fedmz_datafeed
+
+fedmz_datafeedquery
+
+fedmz_inquery
+
+fedmz_transaction
+
+fedmz_report
+
+fedmz _notification
+
+fedmz_rabbitmq
+
+fedmz_rabbitmq-seed
+
+Kiểm tra các service running thành công
+
+Vào trang quản trị Portainer, mở cụm DMZ kiểm tra các service lên đủ số instance hay chưa
+
+Vào trang web statistic HAProxy kiểm tra xem các service đã chuyển trạng thái màu xanh hết chưa
+
+
+
+Start service Bus-System
+
+Start service bus-system theo mục “Vận hành service bus-system”
+
+Start service JDatafeed
+
+Start service JDatafeed theo mục “Vận hành service jdatafeed”
+
+Cách check các ứng dụng đã được update
+
+Bước 1: Vào trang quản trị Portainer, chọn cụm máy chủ:
+
+
+
+Bước 2: Chọn Images
+
+
+
+Bước 3: Kiểm tra mã SHA của từng service xem đã khớp với mail bàn giao chưa
+
+
+
+Các tham số cấu hình cần lưu ý
+
+Mô tả ý nghĩa của từng tham số cấu hình
+
+Tham số
+
+Ý nghĩa
+
+File cấu hình
+
+open_account_link
+
+Link đăng ký tài khoản
+
+config/sso/clientConfig.js
+
+contact_link
+
+Link liên hệ
+
+config/sso/clientConfig.js
+
+chat_link
+
+Link chat với vcbs
+
+config/sso/clientConfig.js
+
+guide_link
+
+Link hướng dẫn sử dụng
+
+config/sso/clientConfig.js
+
+notebook_link
+
+Link sổ tay giao dịch
+
+config/sso/clientConfig.js
+
+headquarters_email
+
+Email liên hệ
+
+config/sso/clientConfig.js
+
+headquarters_hotline
+
+Số hotline
+
+config/sso/clientConfig.js
+
+headquarters_address
+
+Địa chỉ hội sở chính tiếng Việt
+
+config/sso/clientConfig.js
+
+headquarters_address_en
+
+Địa chỉ hội sở chính tiếng Anh
+
+config/sso/clientConfig.js
+
+reg_sms_policy_link
+
+Link điều khoản đăng ký dịch vụ sms
+
+config/sso/clientConfig.js
+
+broker_list_link
+
+Link danh sách môi giới
+
+config/sso/clientConfig.js
+
+cash_trans_end_date_policy_link
+
+Link điều khoản, điều kiện dịch vụ quản lý tiền mặt cuối ngày
+
+config/sso/clientConfig.js
+
+risk_policy_link
+
+Link công bố rủi ro
+
+config/sso/clientConfig.js
+
+automatic_advance_registration_link
+
+Link điều khoản, điều kiện đăng ký sử dụng dịch vụ trực tuyến
+
+config/sso/clientConfig.js
+
+enable_biometrics_ios
+
+Bật tắt sinh trắc học ios, true: bật, false: tắt
+
+config/sso/clientConfig.js
+
+enable_biometrics_android
+
+Bật tắt sinh trắc học android, true: bật, false: tắt
+
+config/sso/clientConfig.js
+
+max_cache_userlogin
+
+Số lượng tài khoản đăng nhập gần nhất được lưu lại
+
+config/sso/clientConfig.js
+
+dialogSuccessOrderDelay
+
+Thời gian hiển thị thông báo đặt lệnh thành công, đơn vị giây
+
+config/sso/clientConfig.js
+
+datafeedSocketUrl
+
+Config link server giá
+
+config/sso/clientConfig.js
+
+versionApp: {   
+
+                IOS: <version>,
+
+                   ANDROID:  <version>
+
+},
+
+version app ios và android
+
+config/sso/clientConfig.js
+
+branch
+
+Danh sách chi nhánh
+
+config/sso/clientConfig.js
+
+SINGLE_SESSION_LOGIN
+
+Bật tắt tính năng đăng nhập đồng thời trên nhiều thiết bị, true: chỉ cho phép người dùng đăng nhập trên một thiết bị trong cùng thời điểm, false cho phép người dùng đăng nhập cùng lúc trên nhiều thiết bị trong cùng thời điểm
+
+config/sso/env/swarm.js
+
+oauth: {
+
+           tokenShortLife: <số giây>
+
+},
+
+Thời gian hiệu lực của Accesstoken
+
+config/sso/env/swarm.js
+
+FIREBASEKEY
+
+Đây là server key của Firebase Cloud Messaging được lấy từ console của Google Firebase. Những project Firebase khác nhau sẽ có server key khác nhau, một project Firebase có thể có nhiều server key
+
+swarm.env
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+XÁC NHẬN
+
+Tài liệu này gồm hai (2) bản cứng, mỗi bên giữ 1 bản.
+
+Hà Nội, ngày     tháng      năm 2021
+
+Đại diện FSS
+
+Đại diện BSC
+
+
+
+
+
+
+
+Họ tên:
+
+Chức vụ:
+
+
+
+
+
+
+
+Họ tên: 
+
+Chức vụ:
+
+
+

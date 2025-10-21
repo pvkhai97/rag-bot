@@ -1,5 +1,7 @@
-import { QdrantClient } from "@qdrant/js-client-rest";
+const { QdrantClient } = require("@qdrant/js-client-rest");
 
-export const client = new QdrantClient({
-  url: process.env.QDRANT_URL || "http://localhost:6333",
+const client = new QdrantClient({
+  url: process.env.QDRANT_URL || "http://qdrant_local:6333",
 });
+
+module.exports = { client };
