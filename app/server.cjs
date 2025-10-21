@@ -22,10 +22,13 @@ const COLLECTION = "docs";
 
 // Trang test
 app.get("/", (req, res) => {
+  // Bật UTF-8 cho trang HTML để gõ/hiển thị tiếng Việt đúng
+  res.setHeader('Content-Type', 'text/html; charset=utf-8');
   res.send(`
     <!DOCTYPE html>
     <html lang='vi'>
       <head>
+        <meta charset='utf-8'>
         <title>Trợ lý tài liệu nội bộ</title>
         <meta name='viewport' content='width=device-width, initial-scale=1.0'>
         <link href='https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap' rel='stylesheet'>
@@ -360,7 +363,7 @@ app.post("/chat", async (req, res) => {
         highestScore = sources2.length > 0 ? (sources2[0].score || 0) : 0;
         if (sources2.length > 0 && highestScore >= topScoreThreshold) {
           // Dùng lại logic context và citation cho câu hỏi đã chuẩn hóa
-          const topK = 10;
+          const topK = 3;
           const topSources = sources2.slice(0, topK);
           const context = topSources.map(s => s.text).join("\n---\n");
           const citationCount = 2;
@@ -409,8 +412,8 @@ app.post("/chat", async (req, res) => {
   return res.send(JSON.stringify({ answer, sessionId, isOutOfScope: true }, null, 2));
     }
 
-    // Lấy top-10 đoạn có điểm cao nhất làm context (đã được dedupe trước đó)
-    const topK = 10;
+  // Lấy top-3 đoạn có điểm cao nhất làm context (đã được dedupe trước đó)
+  const topK = 3;
     const topSources = sources.slice(0, topK);
     const context = topSources.map(s => s.text).join("\n---\n");
     // Chỉ trích dẫn top-2 nguồn trong câu trả lời để tránh show quá nhiều
